@@ -1,0 +1,996 @@
+<!-- index.html (V1.2) -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retro-reing | 名機たちの記憶を、現代のデバイスへ。</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+JP:wght@400;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d111a;
+      --bg-card: #161c2b;
+      --bg-card-hover: #1d2538;
+      --pink: #ff5c9a;
+      --cyan: #48c9f2;
+      --text: #e8edf5;
+      --muted: #9aa6bd;
+      --border: rgba(255, 255, 255, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans JP", sans-serif;
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* うっすらブラウン管の走査線 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.015) 0px,
+        rgba(255, 255, 255, 0.015) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      z-index: 999;
+    }
+
+    a {
+      color: var(--cyan);
+      text-decoration: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    a:hover {
+      opacity: 0.85;
+    }
+
+    .container {
+      width: min(1080px, 92%);
+      margin: 0 auto;
+    }
+
+    /* ヘッダー */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13, 17, 26, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      gap: 16px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-family: "Silkscreen", monospace;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      border: 2px solid var(--pink);
+      overflow: hidden;
+      background: #0d111a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-icon-box img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 6px;
+    }
+
+    .lang-btn {
+      background: var(--bg-card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      color: #0d111a;
+      background: var(--cyan);
+      border-color: var(--cyan);
+      font-weight: 700;
+    }
+
+    /* ヒーローセクション */
+    .hero {
+      text-align: center;
+      padding: 64px 0 48px;
+    }
+
+    .hero-icon-wrap {
+      display: inline-block;
+      padding: 10px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(255, 92, 154, 0.28), rgba(72, 201, 242, 0.28));
+      box-shadow: 0 0 40px rgba(72, 201, 242, 0.16), 0 0 60px rgba(255, 92, 154, 0.14);
+      margin-bottom: 24px;
+      transition: transform 0.3s ease;
+    }
+
+    .hero-icon-wrap:hover {
+      transform: translateY(-4px);
+    }
+
+    .hero-icon {
+      width: min(210px, 52vw);
+      height: auto;
+      display: block;
+      border-radius: 20px;
+    }
+
+    .hero-title {
+      font-family: "Silkscreen", monospace;
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      letter-spacing: 0.04em;
+      background: linear-gradient(90deg, var(--pink), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .hero-catch {
+      font-family: "DotGothic16", "Noto Sans JP", sans-serif;
+      font-size: clamp(1.2rem, 3vw, 1.65rem);
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .hero-sub {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--pink);
+      color: #0d111a;
+      border: 2px solid var(--pink);
+      box-shadow: 0 6px 20px rgba(255, 92, 154, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      opacity: 1;
+      filter: brightness(1.08);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--cyan);
+      border: 2px solid var(--cyan);
+    }
+
+    .btn-outline:hover {
+      background: rgba(72, 201, 242, 0.12);
+      transform: translateY(-2px);
+      opacity: 1;
+    }
+
+    /* セクション共通 */
+    section {
+      padding: 46px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-label {
+      font-family: "Silkscreen", monospace;
+      font-size: 0.78rem;
+      color: var(--cyan);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      font-weight: 700;
+    }
+
+    /* 3つのこだわり */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .feature-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-3px);
+    }
+
+    .feature-badge {
+      display: inline-block;
+      font-family: "Silkscreen", monospace;
+      font-size: 0.72rem;
+      color: var(--pink);
+      border: 1px solid rgba(255, 92, 154, 0.5);
+      padding: 2px 8px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* ラインナップ */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .app-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px solid var(--border);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-3px);
+      background: var(--bg-card-hover);
+    }
+
+    .app-card.pink {
+      border-color: rgba(255, 92, 154, 0.75);
+    }
+
+    .app-card.cyan {
+      border-color: rgba(72, 201, 242, 0.75);
+    }
+
+    .app-card.more {
+      border: 2px dashed rgba(154, 166, 189, 0.45);
+      justify-content: center;
+      text-align: center;
+      align-items: center;
+      background: rgba(22, 28, 43, 0.55);
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .status-pink {
+      background: rgba(255, 92, 154, 0.18);
+      color: var(--pink);
+    }
+
+    .status-cyan {
+      background: rgba(72, 201, 242, 0.18);
+      color: var(--cyan);
+    }
+
+    .status-more {
+      background: rgba(154, 166, 189, 0.16);
+      color: var(--muted);
+      margin-inline: auto;
+    }
+
+    .app-card h3 {
+      font-family: "Silkscreen", "Noto Sans JP", sans-serif;
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+    }
+
+    .app-target {
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+    }
+
+    .app-desc {
+      font-size: 0.91rem;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .app-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .app-btn-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .mini-btn {
+      flex: 1;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .mini-btn.dl-pink {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #0d111a;
+    }
+
+    .mini-btn.dl-cyan {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: #0d111a;
+    }
+
+    .manual-links {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+      padding-top: 4px;
+    }
+
+    .more-title {
+      font-family: "Silkscreen", monospace;
+      font-size: 1.45rem;
+      background: linear-gradient(90deg, var(--pink), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    /* 動作確認一覧 */
+    .compat-panel {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .compat-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 99px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.86rem;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--pink);
+      color: #0d111a;
+      border-color: var(--pink);
+      font-weight: 700;
+    }
+
+    .search-input {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid rgba(72, 201, 242, 0.45);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.88rem;
+      min-width: 240px;
+      font-family: inherit;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 2px rgba(72, 201, 242, 0.2);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+
+    .compat-note {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* noteバナー & スポンサー枠（2列） */
+    .note-banner {
+      background: linear-gradient(135deg, rgba(255, 92, 154, 0.14), rgba(72, 201, 242, 0.14));
+      border: 2px solid rgba(72, 201, 242, 0.55);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .note-banner h3 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .note-banner p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .sponsor-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .sponsor-slot {
+      border: 1.5px dashed rgba(154, 166, 189, 0.4);
+      border-radius: var(--radius);
+      min-height: 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      background: rgba(22, 28, 43, 0.45);
+      font-size: 0.86rem;
+    }
+
+    .sponsor-slot strong {
+      font-family: "Silkscreen", monospace;
+      color: var(--pink);
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+      letter-spacing: 0.08em;
+    }
+
+    /* フッター */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* レスポンシブ */
+    @media (max-width: 860px) {
+      .grid-3,
+      .apps-grid,
+      .sponsor-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-input {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand-mini" href="#">
+        <span class="brand-icon-box">
+          <img src="retro-reing.jpeg" alt="Retro-reing icon" />
+        </span>
+        <span>Retro-reing</span>
+      </a>
+      <div class="lang-switch" aria-label="Language switcher">
+        <button class="lang-btn active" data-lang="ja">日本語</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="zh">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ヒーロー -->
+    <section class="hero">
+      <div class="hero-icon-wrap">
+        <img src="retro-reing.jpeg" alt="Retro-reing CRT Icon" class="hero-icon" />
+      </div>
+      <h1 class="hero-title">Retro-reing</h1>
+      <p class="hero-catch" data-i18n="heroCatch">あの頃の名機を、手のひらで手軽に。</p>
+      <p class="hero-sub" data-i18n="heroSub">
+        統一された操作UIと、当時のアナログ回路・筐体スピーカーを再現したFM音源サウンドで、レトロPCゲームを現代のハードへ。
+      </p>
+      <div class="cta-group">
+        <a href="#apps" class="btn btn-primary" data-i18n="ctaApps">ラインナップを見る</a>
+        <a href="https://note.com/retro_reing" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="ctaNote">開発者ブログ (note)</a>
+      </div>
+    </section>
+
+    <!-- 3つのこだわり -->
+    <section id="features">
+      <div class="section-head">
+        <span class="section-label">Series Concept</span>
+        <h2 class="section-title" data-i18n="featuresTitle">| Re シリーズ共通のこだわり</h2>
+      </div>
+      <div class="grid-3">
+        <article class="feature-card">
+          <span class="feature-badge">01 / UI</span>
+          <h3 data-i18n="f1Title">統一されたデザイン＆操作UI</h3>
+          <p data-i18n="f1Desc">機種が変わっても迷わない画面構成と色分けボタン。タッチ操作・外付けコントローラの両方で快適に遊べるよう設計しています。</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-badge">02 / SOUND</span>
+          <h3 data-i18n="f2Title">FM音源 アナログ・ローパスフィルタ</h3>
+          <p data-i18n="f2Desc">当時の実機がアナログ回路を通って鳴らしていた、角の取れた温かみのあるFM音源サウンドを全タイトルで再現します。</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-badge">03 / SPEAKER</span>
+          <h3 data-i18n="f3Title">実機筐体モノラル化機能</h3>
+          <p data-i18n="f3Desc">PC本体の内蔵スピーカーから鳴っていた、あの懐かしいモノラル感のある鳴り方をワンタップで再現できます。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ラインナップ -->
+    <section id="apps">
+      <div class="section-head">
+        <span class="section-label">Lineup</span>
+        <h2 class="section-title" data-i18n="appsTitle">アプリラインナップ</h2>
+      </div>
+      <div class="apps-grid">
+        <!-- X68K | Re -->
+        <article class="app-card pink">
+          <div>
+            <span class="status-pill status-pink" data-i18n="statusAvailable">公開中</span>
+            <h3>X68K | Re</h3>
+            <p class="app-target">SHARP X68000 / Android</p>
+            <p class="app-desc" data-i18n="x68kDesc">2画面／1画面縦分割対応。SASI/SCSI自動判別やシェーダー10種、ステートセーブ6スロットを搭載したX68000エミュレータ。</p>
+          </div>
+          <div class="app-links">
+            <div class="app-btn-row">
+              <a class="mini-btn dl-pink" href="https://github.com/Retro-reing/X68K-Re/releases" target="_blank" rel="noopener">Download</a>
+              <a class="mini-btn" href="https://github.com/Retro-reing/X68K-Re" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <div class="manual-links">
+              Manual:
+              <a href="https://github.com/Retro-reing/X68K-Re/blob/main/docs/manual_ja.md" target="_blank" rel="noopener">日本語</a> /
+              <a href="https://github.com/Retro-reing/X68K-Re/blob/main/docs/manual_en.md" target="_blank" rel="noopener">EN</a> /
+              <a href="https://github.com/Retro-reing/X68K-Re/blob/main/docs/manual_zh.md" target="_blank" rel="noopener">中文</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- NP2 KAI | Re -->
+        <article class="app-card cyan">
+          <div>
+            <span class="status-pill status-cyan" data-i18n="statusAvailable">公開中</span>
+            <h3>NP2 KAI | Re</h3>
+            <p class="app-target">NEC PC-9801 / PC-9821 / Android</p>
+            <p class="app-desc" data-i18n="np2Desc">内蔵HLE BIOS＋BIZ UDGothicフォント対応。ROMなしですぐ試せて、2画面／1画面切替やシェーダー10種を備えたPC-98エミュレータ。</p>
+          </div>
+          <div class="app-links">
+            <div class="app-btn-row">
+              <a class="mini-btn dl-cyan" href="https://github.com/Retro-reing/NP2-KAI-Re/releases" target="_blank" rel="noopener">Download</a>
+              <a class="mini-btn" href="https://github.com/Retro-reing/NP2-KAI-Re" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <div class="manual-links">
+              Manual:
+              <a href="https://github.com/Retro-reing/NP2-KAI-Re/blob/main/docs/manual_ja.md" target="_blank" rel="noopener">日本語</a> /
+              <a href="https://github.com/Retro-reing/NP2-KAI-Re/blob/main/docs/manual_en.md" target="_blank" rel="noopener">EN</a> /
+              <a href="https://github.com/Retro-reing/NP2-KAI-Re/blob/main/docs/manual_zh.md" target="_blank" rel="noopener">中文</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ...and more -->
+        <article class="app-card more">
+          <span class="status-pill status-more">Coming Soon</span>
+          <div class="more-title">…and more</div>
+          <p class="app-target" data-i18n="moreDesc">新しいレトロPCエミュレータを順次開発・展開予定です。最新情報は note でお知らせします。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ハードウェア動作確認一覧 -->
+    <section id="compatibility">
+      <div class="section-head">
+        <span class="section-label">Hardware Compatibility</span>
+        <h2 class="section-title" data-i18n="compatTitle">ハードウェア動作確認表</h2>
+      </div>
+      <div class="compat-panel">
+        <div class="compat-controls">
+          <div class="tab-group">
+            <button class="tab-btn active" data-filter="all" data-i18n="tabAll">すべて</button>
+            <button class="tab-btn" data-filter="X68K">X68K | Re</button>
+            <button class="tab-btn" data-filter="NP2">NP2 KAI | Re</button>
+          </div>
+          <input type="search" id="compatSearch" class="search-input" placeholder="ハード名・メーカー名・報告者で検索..." />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="thApp">アプリ名</th>
+                <th data-i18n="thHardware">ハード名</th>
+                <th data-i18n="thMaker">メーカー名</th>
+                <th data-i18n="thResult">結果</th>
+                <th data-i18n="thReporter">報告者</th>
+                <th data-i18n="thMemo">備考・メモ</th>
+              </tr>
+            </thead>
+            <tbody id="compatBody"></tbody>
+          </table>
+        </div>
+        <p class="compat-note" data-i18n="compatNote">※スマートフォンや携帯ゲーム機などの動作確認報告は、各リポジトリの Issue / Discussions または note にて受け付けています。</p>
+      </div>
+    </section>
+
+    <!-- note & スポンサーバナー枠（2列） -->
+    <section id="community">
+      <div class="note-banner">
+        <div>
+          <h3 data-i18n="noteTitle">開発者ブログ（note）</h3>
+          <p data-i18n="noteDesc">開発の舞台裏、設定ガイド、動作確認レポート、新作の先行情報を発信しています。</p>
+        </div>
+        <a href="https://note.com/retro_reing" target="_blank" rel="noopener" class="btn btn-outline">note.com/retro_reing →</a>
+      </div>
+
+      <div class="sponsor-grid" aria-label="Sponsor banner slots">
+        <div class="sponsor-slot">
+          <strong>SPONSOR BANNER 01</strong>
+          <span data-i18n="sponsorText">スポンサーバナー掲載枠（準備中）</span>
+        </div>
+        <div class="sponsor-slot">
+          <strong>SPONSOR BANNER 02</strong>
+          <span data-i18n="sponsorText">スポンサーバナー掲載枠（準備中）</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://github.com/Retro-reing" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://note.com/retro_reing" target="_blank" rel="noopener">note</a>
+        <a href="#apps">Lineup</a>
+        <a href="#compatibility">Compatibility</a>
+      </div>
+      <p>© 2026 Retro-reing</p>
+    </div>
+  </footer>
+
+  <script>
+    // ハードウェア動作確認データ（ここに行を追加するだけで一覧が増えます）
+    const compatData = [
+      {
+        app: "X68K",
+        hardware: "Retroid Pocket Duo Lite (6G/128G)",
+        maker: "Retroid",
+        result: "◎",
+        reporter: "Retro-reing",
+        memo: ""
+      },
+      {
+        app: "NP2",
+        hardware: "Retroid Pocket Duo Lite (6G/128G)",
+        maker: "Retroid",
+        result: "◎",
+        reporter: "Retro-reing",
+        memo: ""
+      },
+      {
+        app: "NP2",
+        hardware: "RG DDS",
+        maker: "ANBERNIC",
+        result: "◎",
+        reporter: "USER",
+        memo: ""
+      }
+    ];
+
+    // 言語辞書
+    const i18n = {
+      ja: {
+        heroCatch: "あの頃の名機を、手のひらで手軽に。",
+        heroSub: "統一された操作UIと、当時のアナログ回路・筐体スピーカーを再現したFM音源サウンドで、レトロPCゲームを現代のハードへ。",
+        ctaApps: "ラインナップを見る",
+        ctaNote: "開発者ブログ (note)",
+        featuresTitle: "| Re シリーズ共通のこだわり",
+        f1Title: "統一されたデザイン＆操作UI",
+        f1Desc: "機種が変わっても迷わない画面構成と色分けボタン。タッチ操作・外付けコントローラの両方で快適に遊べるよう設計しています。",
+        f2Title: "FM音源 アナログ・ローパスフィルタ",
+        f2Desc: "当時の実機がアナログ回路を通って鳴らしていた、角の取れた温かみのあるFM音源サウンドを全タイトルで再現します。",
+        f3Title: "実機筐体モノラル化機能",
+        f3Desc: "PC本体の内蔵スピーカーから鳴っていた、あの懐かしいモノラル感のある鳴り方をワンタップで再現できます。",
+        appsTitle: "アプリラインナップ",
+        statusAvailable: "公開中",
+        x68kDesc: "2画面／1画面縦分割対応。SASI/SCSI自動判別やシェーダー10種、ステートセーブ6スロットを搭載したX68000エミュレータ。",
+        np2Desc: "内蔵HLE BIOS＋BIZ UDGothicフォント対応。ROMなしですぐ試せて、2画面／1画面切替やシェーダー10種を備えたPC-98エミュレータ。",
+        moreDesc: "新しいレトロPCエミュレータを順次開発・展開予定です。最新情報は note でお知らせします。",
+        compatTitle: "ハードウェア動作確認表",
+        tabAll: "すべて",
+        thApp: "アプリ名",
+        thHardware: "ハード名",
+        thMaker: "メーカー名",
+        thResult: "結果",
+        thReporter: "報告者",
+        thMemo: "備考・メモ",
+        compatNote: "※スマートフォンや携帯ゲーム機などの動作確認報告は、各リポジトリの Issue / Discussions または note にて受け付けています。",
+        noteTitle: "開発者ブログ（note）",
+        noteDesc: "開発の舞台裏、設定ガイド、動作確認レポート、新作の先行情報を発信しています。",
+        sponsorText: "スポンサーバナー掲載枠（準備中）",
+        searchPlaceholder: "ハード名・メーカー名・報告者で検索..."
+      },
+      en: {
+        heroCatch: "Classic retro PCs, effortlessly in your hands.",
+        heroSub: "Bringing retro PC games to modern hardware with a unified UI, analog-style FM low-pass filtering, and built-in mono speaker simulation.",
+        ctaApps: "Explore Lineup",
+        ctaNote: "Dev Blog (note)",
+        featuresTitle: "Shared Philosophy of the | Re Series",
+        f1Title: "Unified Design & Control UI",
+        f1Desc: "Consistent layout and color-coded buttons across every title, designed for smooth touch and controller play.",
+        f2Title: "Analog FM Low-Pass Filter",
+        f2Desc: "Recreates the warm, rounded FM sound passed through real vintage analog circuitry in every emulator.",
+        f3Title: "Built-in Mono Speaker Mode",
+        f3Desc: "Simulates the nostalgic mono sound of classic desktop PC built-in speakers with a single tap.",
+        appsTitle: "App Lineup",
+        statusAvailable: "Available",
+        x68kDesc: "Dual-screen / split-screen support, automatic SASI/SCSI detection, 10 shaders, and 6 save state slots for X68000.",
+        np2Desc: "Built-in HLE BIOS and BIZ UDGothic font. Try immediately without ROMs, with dual-screen toggle and 10 shaders.",
+        moreDesc: "More retro PC emulators are planned for future release. Follow note for the latest updates.",
+        compatTitle: "Hardware Compatibility List",
+        tabAll: "All",
+        thApp: "App Name",
+        thHardware: "Hardware",
+        thMaker: "Manufacturer",
+        thResult: "Result",
+        thReporter: "Reporter",
+        thMemo: "Notes",
+        compatNote: "*Compatibility reports for smartphones and handhelds are welcome via GitHub Issues / Discussions or note.",
+        noteTitle: "Developer Blog (note)",
+        noteDesc: "Behind-the-scenes logs, setup guides, compatibility reports, and upcoming announcements.",
+        sponsorText: "Sponsor Banner Slot (Coming Soon)",
+        searchPlaceholder: "Search hardware, maker, reporter..."
+      },
+      zh: {
+        heroCatch: "让昔日名机，轻松掌中重现。",
+        heroSub: "统一的操作UI，搭配模拟当年模拟电路的FM音源低通滤波与机身单声道化功能，让复古PC游戏畅玩于现代设备。",
+        ctaApps: "查看应用阵容",
+        ctaNote: "开发者博客 (note)",
+        featuresTitle: "| Re 系列共同的设计理念",
+        f1Title: "统一设计与操作UI",
+        f1Desc: "跨机型一致的界面布局与分类配色按键，同时兼顾触控操作与外接手柄体验。",
+        f2Title: "FM音源 模拟低通滤波器",
+        f2Desc: "在全系列中还原当年实机经由模拟电路输出的柔和、温暖FM音源音色。",
+        f3Title: "实机机身单声道化功能",
+        f3Desc: "一键重现复古PC内置扬声器特有的怀旧单声道听感。",
+        appsTitle: "应用阵容",
+        statusAvailable: "已发布",
+        x68kDesc: "支持双屏／单屏上下分割，具备SASI/SCSI自动识别、10种着色器与6个即时存档槽位。",
+        np2Desc: "内置HLE BIOS与BIZ UDGothic字体，无需ROM即可快速体验，支持双屏切换与10种着色器。",
+        moreDesc: "更多复古PC模拟器正在陆续规划与开发中，最新动态将在 note 发布。",
+        compatTitle: "硬件兼容性列表",
+        tabAll: "全部",
+        thApp: "应用名称",
+        thHardware: "硬件名称",
+        thMaker: "厂商名称",
+        thResult: "结果",
+        thReporter: "报告者",
+        thMemo: "备注",
+        compatNote: "※欢迎通过各仓库的 Issues / Discussions 或 note 提交手机、掌机等设备的兼容性报告。",
+        noteTitle: "开发者博客 (note)",
+        noteDesc: "分享开发幕后、设置指南、兼容性报告与新作预告。",
+        sponsorText: "赞助商横幅位（准备中）",
+        searchPlaceholder: "按硬件、厂商或报告者搜索..."
+      }
+    };
+
+    let currentFilter = "all";
+    const compatBody = document.getElementById("compatBody");
+    const searchInput = document.getElementById("compatSearch");
+
+    function renderTable() {
+      const q = searchInput.value.trim().toLowerCase();
+      const rows = compatData.filter((item) => {
+        const matchApp = currentFilter === "all" || item.app === currentFilter;
+        const matchQuery =
+          !q ||
+          item.hardware.toLowerCase().includes(q) ||
+          item.maker.toLowerCase().includes(q) ||
+          item.reporter.toLowerCase().includes(q) ||
+          item.memo.toLowerCase().includes(q) ||
+          item.app.toLowerCase().includes(q);
+        return matchApp && matchQuery;
+      });
+
+      compatBody.innerHTML = rows
+        .map(
+          (item) => `
+        <tr>
+          <td>${item.app === "X68K" ? "X68K | Re" : "NP2 KAI | Re"}</td>
+          <td>${item.hardware}</td>
+          <td>${item.maker}</td>
+          <td><strong>${item.result}</strong></td>
+          <td>${item.reporter}</td>
+          <td style="color: var(--muted);">${item.memo || "—"}</td>
+        </tr>
+      `
+        )
+        .join("");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderTable();
+      });
+    });
+
+    searchInput.addEventListener("input", renderTable);
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const lang = btn.dataset.lang;
+        document.querySelectorAll(".lang-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.dataset.i18n;
+          if (i18n[lang][key]) {
+            el.textContent = i18n[lang][key];
+          }
+        });
+        if (i18n[lang].searchPlaceholder) {
+          searchInput.placeholder = i18n[lang].searchPlaceholder;
+        }
+      });
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>
