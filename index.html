@@ -1,4 +1,4 @@
-<!-- index.html (V1.2) -->
+<!-- index.html (V1.3) -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -600,6 +600,39 @@
       flex-wrap: wrap;
     }
 
+    /* Ko-fi フローティングボタン */
+    .kofi-float-btn {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 1000;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff5c9a, #e04682);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      border: 1px solid rgba(72, 201, 242, 0.7);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .kofi-float-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(72, 201, 242, 0.35);
+      opacity: 1;
+    }
+
+    .kofi-float-icon {
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+
     /* レスポンシブ */
     @media (max-width: 860px) {
       .grid-3,
@@ -609,6 +642,23 @@
       }
       .search-input {
         width: 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .kofi-float-btn {
+        right: 14px;
+        bottom: 14px;
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        justify-content: center;
+      }
+      .kofi-float-text {
+        display: none;
+      }
+      .kofi-float-icon {
+        font-size: 1.3rem;
       }
     }
   </style>
@@ -800,6 +850,16 @@
       <p>© 2026 Retro-reing</p>
     </div>
   </footer>
+
+  <!-- Ko-fi フローティングボタン -->
+  <a href="https://ko-fi.com/retro_reing"
+     target="_blank"
+     rel="noopener noreferrer"
+     class="kofi-float-btn"
+     aria-label="Support Retro-reing on Ko-fi">
+    <span class="kofi-float-icon" aria-hidden="true">☕</span>
+    <span class="kofi-float-text">Support</span>
+  </a>
 
   <script>
     // ハードウェア動作確認データ（ここに行を追加するだけで一覧が増えます）
