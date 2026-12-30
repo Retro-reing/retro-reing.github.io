@@ -1,4 +1,4 @@
-<!-- index.html (V1.3) -->
+<!-- index.html (V1.5) -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -15,6 +15,7 @@
       --bg-card-hover: #1d2538;
       --pink: #ff5c9a;
       --cyan: #48c9f2;
+      --purple: #b388ff;
       --text: #e8edf5;
       --muted: #9aa6bd;
       --border: rgba(255, 255, 255, 0.08);
@@ -307,7 +308,7 @@
     /* ラインナップ */
     .apps-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 18px;
     }
 
@@ -333,6 +334,10 @@
 
     .app-card.cyan {
       border-color: rgba(72, 201, 242, 0.75);
+    }
+
+    .app-card.purple {
+      border-color: rgba(179, 136, 255, 0.75);
     }
 
     .app-card.more {
@@ -361,6 +366,11 @@
     .status-cyan {
       background: rgba(72, 201, 242, 0.18);
       color: var(--cyan);
+    }
+
+    .status-purple {
+      background: rgba(179, 136, 255, 0.18);
+      color: var(--purple);
     }
 
     .status-more {
@@ -420,6 +430,12 @@
     .mini-btn.dl-cyan {
       background: var(--cyan);
       border-color: var(--cyan);
+      color: #0d111a;
+    }
+
+    .mini-btn.dl-purple {
+      background: var(--purple);
+      border-color: var(--purple);
       color: #0d111a;
     }
 
@@ -773,6 +789,28 @@
           </div>
         </article>
 
+        <!-- QUASI88 | Re -->
+        <article class="app-card purple">
+          <div>
+            <span class="status-pill status-purple" data-i18n="statusAvailable">公開中</span>
+            <h3>QUASI88 | Re</h3>
+            <p class="app-target">NEC PC-8801 / Android</p>
+            <p class="app-desc" data-i18n="quasi88Desc">統一された操作UIとアナログ風FM音源ローパスフィルタ、実機筐体モノラル化機能を備えたPC-88エミュレータ。</p>
+          </div>
+          <div class="app-links">
+            <div class="app-btn-row">
+              <a class="mini-btn dl-purple" href="https://github.com/Retro-reing/QUASI88-Re/releases" target="_blank" rel="noopener">Download</a>
+              <a class="mini-btn" href="https://github.com/Retro-reing/QUASI88-Re" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <div class="manual-links">
+              Manual:
+              <a href="https://github.com/Retro-reing/QUASI88-Re/blob/main/docs/manual_ja.md" target="_blank" rel="noopener">日本語</a> /
+              <a href="https://github.com/Retro-reing/QUASI88-Re/blob/main/docs/manual_en.md" target="_blank" rel="noopener">EN</a> /
+              <a href="https://github.com/Retro-reing/QUASI88-Re/blob/main/docs/manual_zh.md" target="_blank" rel="noopener">中文</a>
+            </div>
+          </div>
+        </article>
+
         <!-- ...and more -->
         <article class="app-card more">
           <span class="status-pill status-more">Coming Soon</span>
@@ -794,6 +832,7 @@
             <button class="tab-btn active" data-filter="all" data-i18n="tabAll">すべて</button>
             <button class="tab-btn" data-filter="X68K">X68K | Re</button>
             <button class="tab-btn" data-filter="NP2">NP2 KAI | Re</button>
+            <button class="tab-btn" data-filter="QUASI88">QUASI88 | Re</button>
           </div>
           <input type="search" id="compatSearch" class="search-input" placeholder="ハード名・メーカー名・報告者で検索..." />
         </div>
@@ -873,6 +912,14 @@
         memo: ""
       },
       {
+        app: "X68K",
+        hardware: "Retroid Pocket 6",
+        maker: "Retroid",
+        result: "◎",
+        reporter: "USER",
+        memo: ""
+      },
+      {
         app: "NP2",
         hardware: "Retroid Pocket Duo Lite (6G/128G)",
         maker: "Retroid",
@@ -887,8 +934,23 @@
         result: "◎",
         reporter: "USER",
         memo: ""
+      },
+      {
+        app: "QUASI88",
+        hardware: "Retroid Pocket Duo Lite (6G/128G)",
+        maker: "Retroid",
+        result: "◎",
+        reporter: "Retro-reing",
+        memo: ""
       }
     ];
+
+    // アプリ表示名マップ
+    const appNameMap = {
+      X68K: "X68K | Re",
+      NP2: "NP2 KAI | Re",
+      QUASI88: "QUASI88 | Re"
+    };
 
     // 言語辞書
     const i18n = {
@@ -908,6 +970,7 @@
         statusAvailable: "公開中",
         x68kDesc: "2画面／1画面縦分割対応。SASI/SCSI自動判別やシェーダー10種、ステートセーブ6スロットを搭載したX68000エミュレータ。",
         np2Desc: "内蔵HLE BIOS＋BIZ UDGothicフォント対応。ROMなしですぐ試せて、2画面／1画面切替やシェーダー10種を備えたPC-98エミュレータ。",
+        quasi88Desc: "統一された操作UIとアナログ風FM音源ローパスフィルタ、実機筐体モノラル化機能を備えたPC-88エミュレータ。",
         moreDesc: "新しいレトロPCエミュレータを順次開発・展開予定です。最新情報は note でお知らせします。",
         compatTitle: "ハードウェア動作確認表",
         tabAll: "すべて",
@@ -939,6 +1002,7 @@
         statusAvailable: "Available",
         x68kDesc: "Dual-screen / split-screen support, automatic SASI/SCSI detection, 10 shaders, and 6 save state slots for X68000.",
         np2Desc: "Built-in HLE BIOS and BIZ UDGothic font. Try immediately without ROMs, with dual-screen toggle and 10 shaders.",
+        quasi88Desc: "PC-88 emulator featuring the unified UI, analog-style FM low-pass filter, and built-in mono speaker simulation.",
         moreDesc: "More retro PC emulators are planned for future release. Follow note for the latest updates.",
         compatTitle: "Hardware Compatibility List",
         tabAll: "All",
@@ -970,6 +1034,7 @@
         statusAvailable: "已发布",
         x68kDesc: "支持双屏／单屏上下分割，具备SASI/SCSI自动识别、10种着色器与6个即时存档槽位。",
         np2Desc: "内置HLE BIOS与BIZ UDGothic字体，无需ROM即可快速体验，支持双屏切换与10种着色器。",
+        quasi88Desc: "具备统一操作UI、模拟风格FM音源低通滤波器与机身单声道化功能的PC-88模拟器。",
         moreDesc: "更多复古PC模拟器正在陆续规划与开发中，最新动态将在 note 发布。",
         compatTitle: "硬件兼容性列表",
         tabAll: "全部",
@@ -1009,7 +1074,7 @@
         .map(
           (item) => `
         <tr>
-          <td>${item.app === "X68K" ? "X68K | Re" : "NP2 KAI | Re"}</td>
+          <td>${appNameMap[item.app] || item.app}</td>
           <td>${item.hardware}</td>
           <td>${item.maker}</td>
           <td><strong>${item.result}</strong></td>
